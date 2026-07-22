@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheikh — Frontend Developer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <main class="hero">
+    <div class="eyebrow">Frontend_dev.status()</div>
+
+    <h1>Cheikh ibrahima<br><span class="last">Diakite</span></h1>
+
+    <div class="subtitle-row">
+      <span class="prompt">&gt;</span> <span id="typed"></span><span class="cursor"></span>
+    </div>
+
+    <a href="#projets" class="cta">
+      Voir mes projets
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+
+    <div class="scorebar">
+      <span>Rôle <b>Développeur Frontend</b></span>
+      <span>Passion <b>Produits SaaS</b></span>
+      <span>Suit de près <b>Lions de la Teranga</b></span>
+    </div>
+  </main>
+
+  <script>
+    const phrases = [
+      "je construis des interfaces qui donnent envie de rester.",
+      "je transforme des idées de SaaS en produits concrets.",
+      "je code avec la même discipline qu'une équipe qui défend un score serré."
+    ];
+    const el = document.getElementById('typed');
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+
+    function tick(){
+      const current = phrases[phraseIndex];
+      if(!deleting){
+        el.textContent = current.slice(0, ++charIndex);
+        if(charIndex === current.length){
+          deleting = true;
+          setTimeout(tick, 1800);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, --charIndex);
+        if(charIndex === 0){
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(tick, deleting ? 28 : 42);
+    }
+    tick();
+  </script>
+
+</body>
+</html>
